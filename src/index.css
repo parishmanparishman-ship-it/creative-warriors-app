@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* NATPAC Travel App Design System - Professional government interface
+All colors MUST be HSL for consistent theming.
+Inspired by Kerala government digital services and modern travel apps.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - Clean, professional government palette */
+    --background: 248 250 252; /* Soft gray-blue background */
+    --foreground: 215 25% 27%; /* Professional dark blue-gray text */
+
+    /* Card system - Elevated content areas */
+    --card: 0 0% 100%; /* Pure white cards */
+    --card-foreground: 215 25% 27%;
+    --card-border: 220 15% 85%; /* Subtle card borders */
+
+    /* Interactive surfaces */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    /* Government blue primary - Trust and authority */
+    --primary: 212 84% 45%; /* NATPAC government blue */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 212 84% 40%;
+    --primary-light: 212 84% 95%;
+
+    /* Kerala green secondary - Progress and nature */
+    --secondary: 152 69% 31%; /* Kerala green */
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 152 69% 95%;
+
+    /* Professional muted tones */
+    --muted: 220 15% 96%;
+    --muted-foreground: 215 15% 47%;
+
+    /* Accent amber - Call-to-action highlights */
+    --accent: 35 91% 62%; /* Warm amber for important actions */
+    --accent-foreground: 26 83% 14%;
+    --accent-light: 35 91% 95%;
+
+    /* Status colors */
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 69% 31%;
+    --success-foreground: 0 0% 100%;
+    --warning: 35 91% 62%;
+    --warning-foreground: 26 83% 14%;
+
+    /* Interface elements */
+    --border: 220 15% 85%;
+    --input: 220 15% 85%;
+    --ring: 212 84% 45%;
+
+    /* Beautiful gradients for depth and modern feel */
+    --gradient-primary: linear-gradient(135deg, hsl(212 84% 45%), hsl(197 71% 52%));
+    --gradient-secondary: linear-gradient(135deg, hsl(152 69% 31%), hsl(165 55% 35%));
+    --gradient-accent: linear-gradient(135deg, hsl(35 91% 62%), hsl(25 85% 65%));
+    --gradient-subtle: linear-gradient(180deg, hsl(248 250 252), hsl(241 248 251));
+
+    /* Professional shadows */
+    --shadow-soft: 0 1px 3px 0 hsl(215 25% 27% / 0.1), 0 1px 2px 0 hsl(215 25% 27% / 0.06);
+    --shadow-medium: 0 4px 6px -1px hsl(215 25% 27% / 0.1), 0 2px 4px -1px hsl(215 25% 27% / 0.06);
+    --shadow-large: 0 10px 15px -3px hsl(215 25% 27% / 0.1), 0 4px 6px -2px hsl(215 25% 27% / 0.05);
+
+    /* Animation timings */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode - Professional and accessible */
+    --background: 215 25% 12%; /* Dark professional background */
+    --foreground: 220 15% 92%;
+
+    --card: 215 25% 15%;
+    --card-foreground: 220 15% 92%;
+    --card-border: 220 15% 25%;
+
+    --popover: 215 25% 15%;
+    --popover-foreground: 220 15% 92%;
+
+    --primary: 212 84% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 212 84% 50%;
+    --primary-light: 212 84% 20%;
+
+    --secondary: 152 69% 40%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 152 69% 15%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 35 91% 70%;
+    --accent-foreground: 26 83% 14%;
+    --accent-light: 35 91% 15%;
+
+    --destructive: 0 75% 65%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 69% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 212 84% 55%;
+
+    --sidebar-background: 215 25% 10%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 212 84% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 220 15% 85%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 212 84% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-medium;
+  }
+
+  /* Custom utility classes for the NATPAC app */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .shadow-large {
+    box-shadow: var(--shadow-large);
+  }
+
+  /* Government app specific styles */
+  .natpac-header {
+    @apply gradient-primary text-primary-foreground shadow-medium;
+  }
+
+  .natpac-card {
+    @apply bg-card border border-card-border rounded-lg shadow-soft p-6 transition-all duration-300 hover:shadow-medium;
+  }
+
+  .trip-active {
+    @apply bg-success/10 border-success/30 text-success-foreground;
+  }
+
+  /* Custom animations for smooth interactions */
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out forwards;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Form styling for government standards */
+  .natpac-form {
+    @apply space-y-4;
+  }
+
+  .natpac-input {
+    @apply w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200;
+  }
+
+  /* Status indicators */
+  .status-active {
+    @apply bg-success text-success-foreground;
+  }
+
+  .status-pending {
+    @apply bg-warning text-warning-foreground;
+  }
+
+  .status-inactive {
+    @apply bg-muted text-muted-foreground;
+  }
+}
